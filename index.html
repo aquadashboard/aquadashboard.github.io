@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aqua-Aerobic Systems daily Out of Office dashboard — live OOO and Offsite status for all departments.">
+  <meta name="description"
+    content="Aqua-Aerobic Systems daily Out of Office dashboard — live OOO and Offsite status for all departments.">
   <title>AquaDashboard &ndash; Out of Office Report</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +24,7 @@
     })();
   </script>
 </head>
+
 <body>
   <!-- Loading overlay -->
   <div id="loading-overlay" class="loading-overlay">
@@ -43,20 +46,24 @@
         <!-- Preferences toolbar -->
         <div class="prefs-toolbar">
           <a href="roster.html" class="roster-link"
-             title="Printable list of everyone presumed on premise today — evacuation drill reference">
+            title="Printable list of everyone presumed on premise today — evacuation drill reference">
             &#128424;&nbsp;On-Premise Roster &mdash; Loves Park</a>
-          <button id="theme-toggle" class="pref-btn" title="Toggle dark / light mode" aria-label="Toggle dark or light mode">&#9790;</button>
+          <button id="theme-toggle" class="pref-btn" title="Toggle dark / light mode"
+            aria-label="Toggle dark or light mode">&#9790;</button>
           <div class="pref-group zoom-group">
             <button id="zoom-out" class="pref-btn" title="Zoom out (Ctrl -)" aria-label="Zoom out">&minus;</button>
-            <button id="zoom-reset" class="pref-btn zoom-readout" title="Reset zoom (Ctrl 0)" aria-label="Reset zoom">100%</button>
+            <button id="zoom-reset" class="pref-btn zoom-readout" title="Reset zoom (Ctrl 0)"
+              aria-label="Reset zoom">100%</button>
             <button id="zoom-in" class="pref-btn" title="Zoom in (Ctrl +)" aria-label="Zoom in">+</button>
           </div>
           <div class="pref-group views-group">
             <select id="views-select" class="pref-select" title="Saved views" aria-label="Saved views">
               <option value="">My Views&hellip;</option>
             </select>
-            <button id="view-save" class="pref-btn" title="Save current filters as a view" aria-label="Save current view">&#128190;</button>
-            <button id="view-delete" class="pref-btn" title="Delete selected view" aria-label="Delete selected view">&#128465;</button>
+            <button id="view-save" class="pref-btn" title="Save current filters as a view"
+              aria-label="Save current view">&#128190;</button>
+            <button id="view-delete" class="pref-btn" title="Delete selected view"
+              aria-label="Delete selected view">&#128465;</button>
           </div>
         </div>
         <div class="header-count" id="header-counts">
@@ -98,20 +105,44 @@
         <div class="help-desc">
           Go to your <b>group departmental calendar</b> in Outlook and add an event using one of the formats below.
           <br>Type the format in the <b>Subject line only</b> &mdash; do <b>not</b> use the Location line.
-          <br>Not sure which calendar? <a href="calendar-map.html" style="color:#0077ff;font-weight:600;text-decoration:none;">View the Calendar Map →</a>
+          <br>Not sure which calendar? <a href="calendar-map.html"
+            style="color:#0077ff;font-weight:600;text-decoration:none;">View the Calendar Map →</a>
         </div>
         <div class="help-statuses">
           <b class="status-ooo-text">OOO</b> &mdash; Out of Office (Vacation, PTO, PLAW, Sick, Personal Day, etc.)<br>
-          <b class="status-offsite-text">Offsite</b> &mdash; Office-based employee working somewhere else today. Please use the <b>Offsite</b> filter above to see who is offsite today.<br>
-          <b class="status-remote-text">Remote</b> &mdash; Remote-based employee. Please use the <b>Remote</b> filter above to see who is working or out.
+          <b class="status-offsite-text">Offsite</b> &mdash; Office-based employee working somewhere else today. Please
+          use the <b>Offsite</b> filter above to see who is offsite today.<br>
+          <b class="status-remote-text">Remote</b> &mdash; Remote-based employee. Please use the <b>Remote</b> filter
+          above to see who is working or out.
         </div>
         <table class="help-table">
-          <tr><td class="ht-type">OOO (all day)</td><td><span class="status-ooo-text">Chuck Konkol &ndash; OOO</span></td></tr>
-          <tr><td class="ht-type">Offsite (all day)</td><td><span class="status-offsite-text">Chuck Konkol &ndash; Working Elsewhere</span> or <span class="status-offsite-text">Chuck Konkol &ndash; Offsite</span></td></tr>
-          <tr><td class="ht-type">Out (time range)</td><td><span class="status-out-text">Chuck Konkol Out 10:00 AM &ndash; 11:00 AM</span></td></tr>
-          <tr><td class="ht-type">Out until</td><td><span class="status-out-text">Chuck Konkol Out until 10:00 AM</span></td></tr>
-          <tr><td class="ht-type">Out after</td><td><span class="status-out-text">Chuck Konkol Out at 10:00 AM</span></td></tr>
-          <tr><td class="ht-type">On-site (Remote employee in office)</td><td><span class="status-remote-text">Chuck Konkol &ndash; Onsite</span> or <span class="status-remote-text">Chuck Konkol &ndash; In Loves Park</span> &mdash; removes you from the Remote list for the day</td></tr>
+          <tr>
+            <td class="ht-type">OOO (all day)</td>
+            <td><span class="status-ooo-text">Chuck Konkol &ndash; OOO</span></td>
+          </tr>
+          <tr>
+            <td class="ht-type">Offsite (all day)</td>
+            <td><span class="status-offsite-text">Chuck Konkol &ndash; Working Elsewhere</span> or <span
+                class="status-offsite-text">Chuck Konkol &ndash; Offsite</span></td>
+          </tr>
+          <tr>
+            <td class="ht-type">Out (time range)</td>
+            <td><span class="status-out-text">Chuck Konkol Out 10:00 AM &ndash; 11:00 AM</span></td>
+          </tr>
+          <tr>
+            <td class="ht-type">Out until</td>
+            <td><span class="status-out-text">Chuck Konkol Out until 10:00 AM</span></td>
+          </tr>
+          <tr>
+            <td class="ht-type">Out after</td>
+            <td><span class="status-out-text">Chuck Konkol Out at 10:00 AM</span></td>
+          </tr>
+          <tr>
+            <td class="ht-type">On-site (Remote employee in office)</td>
+            <td><span class="status-remote-text">Chuck Konkol &ndash; Onsite</span> or <span
+                class="status-remote-text">Chuck Konkol &ndash; In Loves Park</span> &mdash; removes you from the Remote
+              list for the day</td>
+          </tr>
         </table>
         <p class="help-note">
           Set the event&rsquo;s Show As to <b>Out of Office</b> in Outlook for best results.
@@ -132,4 +163,5 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="app.js"></script>
 </body>
+
 </html>
