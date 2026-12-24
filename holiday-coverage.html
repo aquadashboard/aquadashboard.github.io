@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aqua-Aerobic Systems holiday shut-down on-call coverage — Services Group rotation, department contacts, and Electrical Engineering support for the 2026/2027 holiday break.">
+  <title>AquaDashboard &ndash; Holiday On-Call Coverage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Apply saved theme before first paint (same prefs key as the dashboard) -->
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('aquaOOO.prefs') || '{}');
+        var theme = p.theme
+          || ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) { /* ignore — fall back to light */ }
+    })();
+  </script>
+  <style>
+    /* Theme tokens — mirrors style.css / roster.html so this page matches the dashboard */
+    :root {
+      --bg-page: #eef2f7;
+      --surface: #ffffff;
+      --surface-alt: #f4f7fd;
+      --border: #dce3f0;
+      --border-strong: #c5d3e8;
+      --text: #1a202c;
+      --text-muted: #546e7a;
+      --text-soft: #718096;
+      --brand: #0077ff;
+      --header-title: #0d47a1;
+      --summary-bg: #e8f0fe;
+      --summary-text: #1a237e;
+      --status-out: #0077ff;
+      --warn-bg: #fff8e1;
+      --warn-border: #f6c445;
+      --warn-text: #6d4c00;
+      --danger-bg: #fdecea;
+      --danger-border: #e53935;
+      --danger-text: #b71c1c;
+      --shadow: rgba(13, 71, 161, 0.10);
+    }
+    html[data-theme="dark"] {
+      --bg-page: #0f172a;
+      --surface: #1a2436;
+      --surface-alt: #212d42;
+      --border: #2c3a52;
+      --border-strong: #3a4a66;
+      --text: #e6edf6;
+      --text-muted: #9fb0c7;
+      --text-soft: #8497b0;
+      --header-title: #bbdefb;
+      --summary-bg: #16233c;
+      --summary-text: #bbd2f5;
+      --status-out: #4c9dff;
+      --warn-bg: #33290e;
+      --warn-border: #b28a1d;
+      --warn-text: #f2d179;
+      --danger-bg: #3a1513;
+      --danger-border: #ef5350;
+      --danger-text: #ff8a80;
+      --shadow: rgba(0, 0, 0, 0.5);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 8px 28px var(--shadow);
+      padding: 28px 32px 32px;
+    }
+
+    /* Toolbar (screen only) */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .toolbar a {
+      color: var(--brand);
+      font-weight: 600;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .toolbar a:hover { color: var(--header-title); }
+    .print-btn {
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 18px;
+      font: 600 13px 'Inter', 'Segoe UI', Arial, sans-serif;
+      cursor: pointer;
+    }
+    .print-btn:hover { filter: brightness(1.1); }
+
+    /* Header */
+    .rpt-header { border-bottom: 3px solid var(--header-title); padding-bottom: 12px; }
+    .rpt-org { font-size: 12px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.4px; }
+    .rpt-title { font-size: 24px; font-weight: 800; color: var(--header-title); margin: 2px 0; }
+    .rpt-meta { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+
+    /* Section headings */
+    h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--header-title);
+      margin: 26px 0 8px;
+    }
+    .section-note { font-size: 13px; line-height: 1.55; color: var(--text-muted); margin-bottom: 10px; }
+    .section-note b { color: var(--text); }
+
+    /* Shutdown banner */
+    .shutdown-banner {
+      margin: 18px 0 4px;
+      padding: 14px 18px;
+      background: var(--summary-bg);
+      border: 1px solid var(--border-strong);
+      border-left: 5px solid var(--header-title);
+      border-radius: 0 6px 6px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--summary-text);
+    }
+    .shutdown-banner b { font-size: 15px; }
+
+    /* Callouts */
+    .callout {
+      margin: 12px 0;
+      padding: 11px 15px;
+      border-radius: 0 4px 4px 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .callout.warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 5px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+    .callout.danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-left: 5px solid var(--danger-border);
+      color: var(--danger-text);
+      font-weight: 600;
+    }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 4px; }
+    thead th {
+      background: var(--summary-bg);
+      color: var(--summary-text);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-align: left;
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+    }
+    tbody td {
+      padding: 7px 12px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: var(--surface-alt); }
+    td.days { white-space: nowrap; font-weight: 600; }
+    td.phone { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    td.phone a { color: var(--brand); text-decoration: none; font-weight: 600; }
+    td.phone a:hover { text-decoration: underline; }
+    tr.escalation td { font-style: italic; color: var(--text-muted); }
+    .need { font-style: italic; }
+
+    /* Footer */
+    .rpt-footer {
+      margin-top: 26px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    /* ---------------- Print ---------------- */
+    @media print {
+      html, body { background: #fff !important; padding: 0; }
+      body { color: #000; }
+      .page { max-width: none; border: none; border-radius: 0; box-shadow: none; padding: 0; }
+      .toolbar { display: none; }
+      .rpt-header { border-bottom-color: #000; }
+      .rpt-org, .rpt-meta, .section-note { color: #000; }
+      .rpt-title, h2 { color: #000; }
+      .shutdown-banner, .callout { background: #fff; border-color: #000; color: #000; }
+      thead th { background: #fff; color: #000; border-color: #000; }
+      tbody td { border-color: #999; }
+      tbody tr:nth-child(even) { background: #fff; }
+      td.phone a { color: #000; }
+      .rpt-footer { color: #000; border-top-color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="toolbar">
+      <a href="index.html">&larr; Back to Out of Office dashboard</a>
+      <button class="print-btn" onclick="window.print()">&#128424;&nbsp; Print coverage</button>
+    </div>
+
+    <div class="rpt-header">
+      <p class="rpt-org">Aqua-Aerobic Systems, Inc.</p>
+      <h1 class="rpt-title">2026 / 2027 Holiday Shut Down Support &mdash; On-Call Coverage</h1>
+      <p class="rpt-meta">Date issued: 12/02/2026 &nbsp;&middot;&nbsp; Prepared by: Nachelle Osorio</p>
+    </div>
+
+    <div class="shutdown-banner">
+      <b>The office is closed for the holiday shut down.</b><br>
+      The company is shut down from <b>Thursday, December 24, 2026</b> through
+      <b>Sunday, January 3, 2027</b>, and returns to work on the first Monday of
+      the new year &mdash; <b>Monday, January 4, 2027</b>. Every employee is
+      shown as <b>OOO</b> on the Out of Office report for this period. Customer
+      and emergency support is provided by the on-call rotations below.
+    </div>
+
+    <h2>On-call coverage</h2>
+    <p class="section-note">
+      The Services Group will be on call to provide technical support for our
+      customers over the holiday break.
+      <b>As you take calls, please evaluate whether it is truly an emergency.</b>
+      Proposals and orders for non-critical parts can be handled when we return
+      after the holidays.
+    </p>
+    <p class="section-note">
+      Each shift runs <b>8:00 A.M. to 8:00 A.M. CST</b>. Coverage starts at
+      8:00 A.M. on the first day listed and ends at 8:00 A.M. the day after the
+      last day listed.
+    </p>
+
+    <h2>The Services Group</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>First day (8 A.M.)</th>
+          <th>Last day</th>
+          <th>On call</th>
+          <th>Phone</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="days">12/24/2026</td>
+          <td class="days">12/24/2026</td>
+          <td>Richard Rutherford</td>
+          <td class="phone"><a href="tel:7797708677">779-770-8677</a></td>
+        </tr>
+        <tr>
+          <td class="days">12/25/2026</td>
+          <td class="days">12/25/2026</td>
+          <td>Camilo Rodriguez</td>
+          <td class="phone"><a href="tel:8152182300">815-218-2300</a></td>
+        </tr>
+        <tr>
+          <td class="days">12/26/2026</td>
+          <td class="days">12/29/2026</td>
+          <td>Mike Spragg</td>
+          <td class="phone"><a href="tel:8157215383">815-721-5383</a></td>
+        </tr>
+        <tr>
+          <td class="days">12/30/2026</td>
+          <td class="days">12/30/2026</td>
+          <td>Camilo Rodriguez</td>
+          <td class="phone"><a href="tel:8152182300">815-218-2300</a></td>
+        </tr>
+        <tr>
+          <td class="days">12/31/2026</td>
+          <td class="days">01/01/2027</td>
+          <td>Benjamin (Skip) Morton</td>
+          <td class="phone"><a href="tel:8152224473">815-222-4473</a></td>
+        </tr>
+        <tr>
+          <td class="days">01/02/2027</td>
+          <td class="days">01/04/2027</td>
+          <td>Ari Rodriguez</td>
+          <td class="phone"><a href="tel:8159801862">815-980-1862</a></td>
+        </tr>
+        <tr class="escalation">
+          <td class="days">*Only if you do not get an immediate response</td>
+          <td class="days">*Only if you do not get an immediate response</td>
+          <td>Stephanie Duchow</td>
+          <td class="phone"><a href="tel:8157210981">815-721-0981</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Who to call by department</h2>
+    <div class="callout danger">
+      If you run into trouble, the people below are also on call over the
+      holidays. Call the person listed for that department.
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Department / need</th>
+          <th>Who to call</th>
+          <th>Phone / email</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="need">After market &ndash; Parts availability (Vantage)</td>
+          <td>Michaela Villarreal</td>
+          <td class="phone"><a href="tel:8154919249">815-491-9249</a></td>
+        </tr>
+        <tr>
+          <td class="need">Emergency Shipments from Aqua (contact# 1)</td>
+          <td>Jim Hamilton</td>
+          <td class="phone"><a href="tel:8152277535">815-227-7535</a></td>
+        </tr>
+        <tr>
+          <td class="need">Emergency Shipments from Aqua (contact# 2)</td>
+          <td>Mike Barber</td>
+          <td class="phone"><a href="tel:8153298396">815-329-8396</a></td>
+        </tr>
+        <tr>
+          <td class="need">Plant process questions</td>
+          <td>Dean Woyak</td>
+          <td class="phone"><a href="tel:8152097163">815-209-7163</a></td>
+        </tr>
+        <tr>
+          <td class="need">Ozone products</td>
+          <td>Tony Smith</td>
+          <td class="phone"><a href="tel:5133772444">513-377-2444</a></td>
+        </tr>
+        <tr>
+          <td class="need">IT issues</td>
+          <td>Nick Schroeder</td>
+          <td class="phone"><a href="tel:8156394595">815-639-4595</a></td>
+        </tr>
+        <tr>
+          <td class="need">HR Issues</td>
+          <td>HR</td>
+          <td class="phone"><a href="mailto:HR@aqua-aerobic.com">HR@aqua-aerobic.com</a></td>
+        </tr>
+        <tr>
+          <td class="need">The Services Group / other questions</td>
+          <td><b>*Stephanie Duchow</b> (ONLY if no one from the Services Group answers)</td>
+          <td class="phone"><a href="tel:8157210981">815-721-0981</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Electrical Engineering coverage</h2>
+    <p class="section-note">
+      For Electrical Engineering support, contact the Robin Phone at
+      <b>815-721-1941</b>.
+    </p>
+    <div class="callout danger">
+      This phone number SHOULD NOT BE GIVEN TO CUSTOMERS.
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>First day</th>
+          <th>Last day</th>
+          <th>Engineer on call</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="days">12/23/2026</td>
+          <td class="days">12/26/2026</td>
+          <td>LeRoy Majewicz</td>
+        </tr>
+        <tr>
+          <td class="days">12/27/2026</td>
+          <td class="days">01/03/2027</td>
+          <td>Jeremy Try</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="rpt-footer">
+      Source: &ldquo;2026 / 2027 Holiday Shut Down Support / On-Call Coverage&rdquo;
+      (issued 12/02/2026, prepared by Nachelle Osorio).
+      Shift boundaries are 8:00 A.M. CST. Times shown are local (Central).
+      <span id="generated-at"></span>
+    </div>
+  </div>
+</body>
+</html>
