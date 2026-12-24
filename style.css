@@ -153,7 +153,10 @@ body {
   align-items: flex-end;
   gap: 16px;
 }
-.header-left { flex: 1; }
+/* flex-basis auto + no-shrink: the title block keeps its natural width even
+   when the right-hand toolbar is wide; the toolbar wraps instead of
+   squeezing the title into one-word-per-line. */
+.header-left { flex: 1 0 auto; }
 .header-right {
   display: flex;
   flex-direction: column;
