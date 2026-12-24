@@ -45,7 +45,8 @@
       <div class="header-right">
         <!-- Preferences toolbar -->
         <div class="prefs-toolbar">
-          <a href="holiday-coverage.html" class="roster-link"
+          <!-- holiday-only: hidden automatically on/after Jan 4, 2027 by holiday-expiry.js -->
+          <a href="holiday-coverage.html" class="roster-link holiday-only"
             title="On-call coverage during the 2026/2027 holiday shut down">
             &#9742;&nbsp;Holiday On-Call Coverage</a>
           <a href="roster.html" class="roster-link"
@@ -165,6 +166,8 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="app.js"></script>
+  <!-- Retires holiday-only content automatically on/after Jan 4, 2027 -->
+  <script src="holiday-expiry.js"></script>
 </body>
 
 </html>

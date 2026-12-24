@@ -214,10 +214,43 @@
       td.phone a { color: #000; }
       .rpt-footer { color: #000; border-top-color: #000; }
     }
+
+    /* Expired notice — hidden until holiday-expiry.js reveals it on/after
+       Jan 4, 2027 (the first Monday back from the holiday shut down). */
+    .holiday-expired-note {
+      display: none;
+      max-width: 640px;
+      margin: 80px auto;
+      padding: 36px 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 8px 28px var(--shadow);
+      text-align: center;
+    }
+    .holiday-expired-note h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--header-title);
+      margin-bottom: 12px;
+    }
+    .holiday-expired-note p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .holiday-expired-note a {
+      color: var(--brand);
+      font-weight: 600;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
-  <div class="page">
+  <!-- holiday-only: the whole coverage card is retired automatically on/after
+       Jan 4, 2027 by holiday-expiry.js, which then reveals the notice below. -->
+  <div class="page holiday-only">
     <div class="toolbar">
       <a href="index.html">&larr; Back to Out of Office dashboard</a>
       <button class="print-btn" onclick="window.print()">&#128424;&nbsp; Print coverage</button>
@@ -402,5 +435,19 @@
       <span id="generated-at"></span>
     </div>
   </div>
+
+  <!-- Shown automatically on/after Jan 4, 2027 (first Monday back) by
+       holiday-expiry.js; hidden until then. -->
+  <div class="holiday-expired-note" id="holiday-expired-note">
+    <h1>Holiday coverage has ended</h1>
+    <p>
+      The 2026&nbsp;/&nbsp;2027 holiday shut down ended Sunday, January 3, 2027.
+      The on-call rotations on this page are no longer active &mdash; the office
+      is back to its normal schedule.
+    </p>
+    <a href="index.html">&larr; Back to the Out of Office dashboard</a>
+  </div>
+
+  <script src="holiday-expiry.js"></script>
 </body>
 </html>
