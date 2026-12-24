@@ -284,10 +284,11 @@
       Someone who calls in sick at 9 AM, leaves early, or steps out to lunch
       still shows as on premise. It is a good reference roster &mdash; fine
       for a drill &mdash; but it should not be the only source of
-      accountability in a real emergency. The visitor list is live from the
-      AquaVisitor check-in kiosk as of the moment this page loaded &mdash;
-      reprint for fresh check-ins. Contractors and temps who bypass the
-      kiosk are not listed. Remote employees are excluded unless they
+      accountability in a real emergency.<span id="visitor-note"> The visitor
+      list is live from the AquaVisitor check-in kiosk as of the moment this
+      page loaded &mdash; reprint for fresh check-ins. Contractors and temps
+      who bypass the kiosk are not listed.</span> Remote employees are
+      excluded unless they
       announced an office day (&ldquo;Name &ndash; Onsite&rdquo;) on their
       departmental calendar &mdash; those appear with a
       &ldquo;Remote &ndash; on-site today&rdquo; note.
@@ -371,6 +372,31 @@
       if (lower.includes('offsite') || lower.includes('working elsewhere')) return 'absent';
       return 'partial';
     }
+
+    // ---------- Company shutdown window (mirrors OOO.py) ----------
+    // OOO.py treats Dec 24 through the day before the first Monday of
+    // January as the company holiday shut down.  During that window the
+    // office is closed and the check-in kiosk has nothing to report, so the
+    // Visitors section and its counts fragment are hidden.
+    function firstMondayOfYear(y) {
+      const jan1 = new Date(y, 0, 1);
+      return new Date(y, 0, 1 + ((8 - jan1.getDay()) % 7));
+    }
+    function inShutdownWindow(d) {
+      const y = d.getFullYear();
+      let start;
+      if (d.getMonth() === 11 && d.getDate() >= 24) {
+        start = new Date(y, 11, 24);                       // Dec 24 of this year
+      } else if (d.getMonth() === 0 && d < firstMondayOfYear(y)) {
+        start = new Date(y - 1, 11, 24);                   // Jan tail of last year
+      } else {
+        return false;
+      }
+      const end = firstMondayOfYear(start.getFullYear() + 1);
+      end.setDate(end.getDate() - 1);                      // day before first Monday
+      return d >= start && d <= end;
+    }
+    const SHUTDOWN_WINDOW_NOW = inShutdownWindow(new Date());
 
     // ---------- Visitors (AquaVisitor system, live) ----------
 
@@ -527,11 +553,14 @@
 
     async function init() {
       // Visitor fetch runs in parallel with the OOO report fetch; a visitor
-      // failure must never take down the employee roster.
-      const visitorsPromise = fetchTodaysVisitors().catch(err => {
-        console.error('Visitor fetch failed:', err);
-        return null;
-      });
+      // failure must never take down the employee roster.  During the company
+      // shutdown window the kiosk is irrelevant — skip the fetch entirely.
+      const visitorsPromise = SHUTDOWN_WINDOW_NOW
+        ? Promise.resolve(null)
+        : fetchTodaysVisitors().catch(err => {
+            console.error('Visitor fetch failed:', err);
+            return null;
+          });
 
       let report = null;
       try {
@@ -548,12 +577,17 @@
       }
 
       const visitors = await visitorsPromise;
-      const visitorsHtml = renderVisitorsHtml(visitors);
+      // Shutdown days: no Visitors section, no visitor counts fragment, and
+      // no kiosk sentences in the morning-snapshot disclaimer.
+      const visitorNote = document.getElementById('visitor-note');
+      if (SHUTDOWN_WINDOW_NOW && visitorNote) visitorNote.style.display = 'none';
+      const visitorsHtml = SHUTDOWN_WINDOW_NOW ? '' : renderVisitorsHtml(visitors);
       const onSiteNow = visitors ? visitors.filter(v => v.present).length : 0;
-      const visitorCounts = visitors
-        ? visitors.length + ' visitor' + (visitors.length === 1 ? '' : 's')
-          + ' today (' + onSiteNow + ' checked in now)'
-        : 'visitor list unavailable';
+      const visitorCounts = SHUTDOWN_WINDOW_NOW ? ''
+        : visitors
+          ? visitors.length + ' visitor' + (visitors.length === 1 ? '' : 's')
+            + ' today (' + onSiteNow + ' checked in now)'
+          : 'visitor list unavailable';
 
       if (!report) {
         document.getElementById('rpt-date').textContent =
@@ -602,6 +636,12 @@
           }
         }));
 
+      // EXCLUDE_PERSONS (mirrored from OOO.py — keep the two lists in sync):
+      // these people are dropped from the OOO report entirely, so they have
+      // no absence entry and would otherwise always land in the on-premise
+      // bucket.  They are not tracked on this roster either.
+      const EXCLUDED_FROM_ROSTER = { 'james horton': 1, 'scott willis': 1 };
+
       // On premise = LP roster minus everyone absent all day.
       // Partial-day people stay listed with their out-window noted.
       const byDept = {};
@@ -609,6 +649,7 @@
       lpRoster.forEach(e => {
         const person = e.person || '';
         if (!person) return;
+        if (EXCLUDED_FROM_ROSTER[person.toLowerCase()]) return;
         const display = outMap[person.toLowerCase()];
         if (display !== undefined && classify(display) === 'absent') {
           removed++;
@@ -627,7 +668,7 @@
         '<b>' + onPremise + '</b> employees expected on premise'
         + ' &nbsp;&middot;&nbsp; ' + removed + ' out today (OOO / Offsite)'
         + (partial ? ' &nbsp;&middot;&nbsp; ' + partial + ' away part of the day' : '')
-        + ' &nbsp;&middot;&nbsp; ' + escapeHtml(visitorCounts);
+        + (visitorCounts ? ' &nbsp;&middot;&nbsp; ' + escapeHtml(visitorCounts) : '');
 
       let html = '<div class="depts">';
       Object.keys(byDept).sort().forEach(dept => {
